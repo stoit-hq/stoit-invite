@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Invite</title>
+  <meta name="description" content="Invites styled for each person, and birthday cards. Their answer comes back to you." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="invite.css" />
+</head>
+<body>
+  <!-- Shown only when STOIT opened this tool for a task. -->
+  <aside class="stoit-bar" id="stoit-bar" hidden>
+    <span class="stoit-dot" aria-hidden="true"></span>
+    <div class="stoit-what">
+      <small>From <b id="stoit-from">STOIT</b></small>
+      <b id="stoit-task"></b>
+      <small id="stoit-when"></small>
+    </div>
+    <span class="stoit-clock" id="stoit-clock" hidden></span>
+  </aside>
+
+  <header class="top">
+    <span class="logo" id="logo" aria-hidden="true">💌</span>
+    <div>
+      <h1 id="name">Invite</h1>
+      <p class="tagline" id="tagline"></p>
+    </div>
+  </header>
+
+  <main>
+    <!-- ─── Invite ─── -->
+    <section class="card" id="maker">
+      <div class="seg" role="radiogroup" aria-label="What are you sending">
+        <label><input type="radio" name="kind" value="event" checked /><span>💌 An invite</span></label>
+        <label><input type="radio" name="kind" value="moment" /><span>🎂 A birthday card</span></label>
+      </div>
+      <div class="grid2">
+        <label class="field">Who’s it for?<input id="who" maxlength="40" placeholder="Maya" autocomplete="off" /></label>
+        <label class="field">They are your<select id="rel"></select></label>
+      </div>
+      <div class="only-event">
+        <label class="field">What?<input id="what" maxlength="80" placeholder="Dinner" autocomplete="off" /></label>
+        <div class="grid2">
+          <label class="field">When?<input id="when" type="datetime-local" /></label>
+          <label class="field">Where? <span class="muted">(optional)</span><input id="where" maxlength="80" placeholder="Nobu" autocomplete="off" /></label>
+        </div>
+      </div>
+      <label class="field only-moment">Your message<textarea id="wish" rows="3" maxlength="400"></textarea></label>
+      <label class="field">Your name<input id="host" maxlength="40" placeholder="Your first name" autocomplete="given-name" /></label>
+    </section>
+
+    <section class="preview-wrap" aria-label="What they’ll see">
+      <div class="preview-bar">
+        <b>What they’ll see</b>
+        <span class="preview-tools">
+          <label class="only-event">Style <select id="vibe"></select></label>
+          <button type="button" class="btn" id="take">🎲 Another take</button>
+          <button type="button" class="btn" id="replay">↺ Replay</button>
+        </span>
+      </div>
+      <div class="stage"><div id="flyer"></div></div>
+      <p class="muted small" id="tryit">Try the buttons. This preview doesn’t send anything.</p>
+    </section>
+
+    <section class="card">
+      <h2>Send it</h2>
+      <label class="field">Their phone or email <span class="muted">(optional)</span><input id="to" maxlength="80" autocomplete="off" /></label>
+      <div class="send">
+        <button type="button" class="btn primary" id="share">📤 Share</button>
+        <a class="btn" id="sms">💬 Text</a>
+        <a class="btn" id="mail">✉️ Email</a>
+        <button type="button" class="btn" id="copy">🔗 Copy link</button>
+      </div>
+      <p class="muted small" id="how"></p>
+      <div class="actions" id="stoit-done" hidden><button type="button" class="btn primary" id="done">✓ Done: send to STOIT</button></div>
+    </section>
+
+    <section class="card" id="history-card" hidden>
+      <h2>Sent</h2>
+      <ol class="history" id="history"></ol>
+    </section>
+    <!-- ─── End of your tool. ─── -->
+  </main>
+
+  <footer class="foot">
+    <span>A <a href="https://github.com/jarridxjackson/stoit-sdk">STOIT tool</a>. Works on its own, plugs into STOIT.</span>
+    <a href="stoit.json">stoit.json</a>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="stoit-sdk.js"></script>
+  <script src="invite.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

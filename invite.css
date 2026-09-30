@@ -1,0 +1,33 @@
+/* STOIT invites: the flyer people receive (also shown as a preview in the app). */
+.flyer { position: relative; overflow: hidden; min-height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 28px 16px 40px;
+  background: var(--fl-bg); color: var(--fl-fg); font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif; }
+.flyer .fl-card { position: relative; width: min(420px, 100%); background: var(--fl-card); border-radius: 26px; padding: 26px 22px 24px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.28); text-align: center; animation: fl-pop .5s cubic-bezier(.2,1.4,.4,1) both; }
+.flyer .fl-emoji { font-size: 64px; line-height: 1; margin-top: -58px; filter: drop-shadow(0 8px 14px rgba(0,0,0,.25)); animation: fl-bob 2.4s ease-in-out infinite; }
+.flyer .fl-head { font-size: 26px; line-height: 1.15; margin: 14px 0 6px; letter-spacing: -.01em; }
+.flyer .fl-from { margin: 0 0 12px; opacity: .7; font-size: 14px; }
+.flyer .fl-details { list-style: none; padding: 10px 12px; margin: 0 0 12px; border-radius: 14px; background: color-mix(in srgb, var(--fl-accent) 10%, transparent); display: grid; gap: 4px; font-weight: 600; }
+.flyer .fl-body { margin: 0 0 18px; font-size: 16px; line-height: 1.45; }
+.flyer .fl-actions { position: relative; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; min-height: 52px; }
+.flyer .fl-actions.runaway { min-height: 120px; align-items: flex-start; }
+.flyer .fl-btn { font: inherit; font-weight: 700; font-size: 17px; border: 0; border-radius: 999px; padding: 13px 22px; cursor: pointer; min-width: 110px;
+  transition: transform .18s ease, left .22s ease, top .22s ease; }
+.flyer .fl-btn.yes { background: var(--fl-accent); color: #fff; box-shadow: 0 8px 20px color-mix(in srgb, var(--fl-accent) 45%, transparent); }
+.flyer .fl-btn.no, .flyer .fl-btn.alt { background: color-mix(in srgb, var(--fl-fg) 10%, transparent); color: inherit; }
+.flyer .fl-btn.running { position: absolute; }
+.flyer .fl-btn:focus-visible { outline: 3px solid var(--fl-accent); outline-offset: 3px; }
+.flyer .fl-propose { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.flyer .fl-propose input { font: inherit; padding: 10px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--fl-fg) 25%, transparent); background: transparent; color: inherit; }
+.flyer .fl-result { font-size: 22px; font-weight: 800; margin: 4px 0 0; }
+.flyer .fl-confetti { position: absolute; top: -30px; pointer-events: none; animation: fl-fall 2.8s linear forwards; }
+.flyer.font-big .fl-head { font-size: 30px; } .flyer.font-big .fl-body { font-size: 19px; } .flyer.font-big .fl-btn { font-size: 19px; padding: 15px 24px; }
+.flyer.font-clean { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; } .flyer.font-clean .fl-card { text-align: left; border-radius: 16px; }
+.flyer.font-clean .fl-emoji { margin-top: 0; font-size: 34px; animation: none; } .flyer.font-clean .fl-actions { justify-content: flex-start; } .flyer.font-clean .fl-btn { border-radius: 10px; }
+.flyer.font-loud .fl-head { font-size: 30px; text-transform: none; font-weight: 900; }
+.flyer.vibe-hype .fl-card { border: 2px solid var(--fl-accent); box-shadow: 0 0 40px color-mix(in srgb, var(--fl-accent) 45%, transparent); }
+.fl-share { width: min(420px, 100%); margin: 14px auto 0; display: grid; gap: 8px; }
+.fl-share .fl-btn { width: 100%; text-align: center; text-decoration: none; display: block; }
+@keyframes fl-pop { from { transform: scale(.85) translateY(20px); opacity: 0; } }
+@keyframes fl-bob { 50% { transform: translateY(-6px) rotate(-4deg); } }
+@keyframes fl-fall { to { transform: translateY(110vh) rotate(540deg); opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .flyer *, .flyer { animation: none !important; transition: none !important; } .flyer .fl-confetti { display: none; } }

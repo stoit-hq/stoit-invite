@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>You’re invited</title>
+  <meta name="theme-color" content="#ff5f8f" />
+  <meta property="og:title" content="You’re invited 💌" />
+  <meta property="og:description" content="Tap to open your invite and answer." />
+  <link rel="stylesheet" href="invite.css" />
+  <style>
+    html, body { margin: 0; height: 100%; background: #1a1026; }
+    #invite { min-height: 100dvh; }
+    .missing { color: #fff; font: 16px system-ui, sans-serif; display: grid; place-items: center; min-height: 100dvh; text-align: center; padding: 16px; }
+    .fl-share { position: relative; z-index: 1; }
+  </style>
+</head>
+<body>
+  <main id="invite"></main>
+  <script src="invite.js"></script>
+  <script>
+    (function () {
+      const I = window.TQInvite;
+      const root = document.getElementById('invite');
+      const inv = I.readInvite(location.hash);
+      if (!inv) { root.innerHTML = '<p class="missing">This invite link is incomplete. Ask for it to be sent again.</p>'; return; }
+      document.title = inv.head;
+      I.mount(root, inv, {
+        onAnswer(answer, note) {
+          const text = I.ANSWER_TEXT[answer] + (note ? ` (${note.replace('T', ' ')})` : '');
+          const back = I.replyLink(inv, answer, note);
+          const msg = `${text} — ${inv.to}${back ? `\n${back}` : ''}`;
+          const box = document.createElement('div');
+          box.className = 'fl-share';
+          const add = (label, href, fn) => { const a = document.createElement(href ? 'a' : 'button'); a.className = 'fl-btn ' + (href ? 'yes' : 'alt'); a.textContent = label; if (href) a.href = href; if (fn) { a.type = 'button'; a.addEventListener('click', fn); } box.append(a); };
+          if (inv.host) add(`💬 Tell ${inv.host}`, null, async () => { if (navigator.share) { try { await navigator.share({ text: msg }); return; } catch (_) { /* cancelled */ } } location.href = 'sms:?&body=' + encodeURIComponent(msg); });
+          add('📋 Copy my answer', null, async (e) => { try { await navigator.clipboard.writeText(msg); e.target.textContent = 'Copied ✓'; } catch (_) { e.target.textContent = 'Copy failed'; } });
+          if ((answer === 'yes' || answer === 'maybe') && inv.start) {
+            const url = URL.createObjectURL(new Blob([I.ics(inv)], { type: 'text/calendar' }));
+            const a = document.createElement('a'); a.className = 'fl-btn alt'; a.textContent = '📅 Add to my calendar'; a.href = url; a.download = 'invite.ics'; box.append(a);
+          }
+          root.querySelector('.fl-card').after(box);
+        },
+      });
+    })();
+  </script>
+</body>
+</html>

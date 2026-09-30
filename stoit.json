@@ -1,0 +1,82 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jarridxjackson/stoit-sdk/main/schema/stoit.schema.json",
+  "stoit": "1",
+  "id": "stoit-invite",
+  "name": "Invite",
+  "icon": "💌",
+  "tagline": "Invites styled for each person, and birthday cards. Their answer comes back to you.",
+  "url": "https://jarridxjackson.github.io/stoit-invite/",
+  "repo": "https://github.com/jarridxjackson/stoit-invite",
+  "version": "0.1.0",
+  "author": "jarridxjackson",
+  "pitch": {
+    "villain": {
+      "name": "The Boring Invite",
+      "emoji": "📭",
+      "scene": "You send \"dinner fri?\" and get \"maybe\" three hours later. Your mom gets the same calendar invite as your boss. Birthdays slip by until it's 11:48pm."
+    },
+    "whys": [
+      {
+        "q": "Why should I use this?",
+        "a": "Each person gets a flyer made for who they are to you: playful for your partner, warm for your mom, professional for your boss, hype for your friends."
+      },
+      {
+        "q": "Why does that matter?",
+        "a": "People say yes to invites that feel like they were made for them, and they answer faster."
+      },
+      {
+        "q": "Why is it still a problem?",
+        "a": "Event apps send everyone the same form, and a text message has no personality or clear answer."
+      },
+      {
+        "q": "Why can't I just wing it?",
+        "a": "Winging it means vague answers, forgotten birthdays, and plans that never get locked in."
+      },
+      {
+        "q": "Why now?",
+        "a": "Make one in 30 seconds and send it by text. You'll know their answer tonight."
+      }
+    ],
+    "save": {
+      "hours": 5,
+      "money": 0,
+      "basis": "About 10 minutes of back-and-forth saved per plan, over roughly 30 plans and birthdays a year."
+    },
+    "howTo": [
+      "Say who it's for and who they are to you",
+      "Pick what, when and where (or a birthday card)",
+      "Send the link by text, email or any chat"
+    ],
+    "bestFor": "Anyone who makes plans with people they care about"
+  },
+  "helpsWith": {
+    "types": [
+      "action",
+      "timeblock"
+    ],
+    "keywords": [
+      "invite",
+      "date",
+      "dinner",
+      "party",
+      "birthday",
+      "bday",
+      "anniversary",
+      "ask out",
+      "plan",
+      "rsvp",
+      "celebrate",
+      "event"
+    ]
+  },
+  "inputs": [
+    "task"
+  ],
+  "outputs": [
+    {
+      "type": "text",
+      "label": "Invite sent"
+    }
+  ],
+  "privacy": "Nothing is uploaded. The invite travels inside the link you send, and the answer comes back the same way."
+}
