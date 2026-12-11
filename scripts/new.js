@@ -9,7 +9,7 @@
 const fs = require('fs');
 const path = require('path');
 
-function create(dir, { id, name, icon = '🧩', user = 'jarridxjackson' }) {
+function create(dir, { id, name, icon = '🧩', user = 'stoit-hq' }) {
   if (!/^[a-z0-9][a-z0-9-]{1,40}$/.test(id || '')) throw new Error('id must be lowercase letters, digits and dashes, e.g. ai-stylist');
   if (!name) throw new Error('give the tool a name, e.g. "AI Stylist"');
   if (!/^[A-Za-z0-9-]{1,39}$/.test(user)) throw new Error('--user must be a GitHub username');
@@ -26,8 +26,8 @@ function create(dir, { id, name, icon = '🧩', user = 'jarridxjackson' }) {
   edit('README.md', (s) => s
     .replace(/<!-- TEMPLATE:START -->[\s\S]*?<!-- TEMPLATE:END -->\n*/, '')
     .replace(/# 🧩 My Tool/, `# ${icon} ${name}`)
-    .replace(/jarridxjackson\/my-tool/g, `${user}/${id}`)
-    .replace(/jarridxjackson\.github\.io\/my-tool/g, `${user}.github.io/${id}`));
+    .replace(/(?:jarridxjackson|stoit-hq)\/my-tool/g, `${user}/${id}`)
+    .replace(/(?:jarridxjackson|stoit-hq)\.github\.io\/my-tool/g, `${user}.github.io/${id}`));
   // The template's own tests don't apply to your tool (test/tool.test.js stays).
   const tt = file('test/template.test.js');
   if (fs.existsSync(tt)) fs.unlinkSync(tt);

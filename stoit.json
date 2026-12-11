@@ -1,14 +1,14 @@
 {
-  "$schema": "https://raw.githubusercontent.com/jarridxjackson/stoit-sdk/main/schema/stoit.schema.json",
+  "$schema": "https://raw.githubusercontent.com/stoit-hq/stoit-sdk/main/schema/stoit.schema.json",
   "stoit": "1",
   "id": "stoit-invite",
   "name": "Invite",
   "icon": "💌",
   "tagline": "Invites styled for each person, and birthday cards. Their answer comes back to you.",
-  "url": "https://jarridxjackson.github.io/stoit-invite/",
-  "repo": "https://github.com/jarridxjackson/stoit-invite",
+  "url": "https://stoit-hq.github.io/stoit-invite/",
+  "repo": "https://github.com/stoit-hq/stoit-invite",
   "version": "0.1.0",
-  "author": "jarridxjackson",
+  "author": "stoit-hq",
   "pitch": {
     "villain": {
       "name": "The Boring Invite",

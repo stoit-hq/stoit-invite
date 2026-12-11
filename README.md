@@ -1,8 +1,8 @@
 # 💌 Invite
 
-**[▶ Try it live](https://jarridxjackson.github.io/stoit-invite/)** · works on its own · plugs into STOIT
+**[▶ Try it live](https://stoit-hq.github.io/stoit-invite/)** · works on its own · plugs into STOIT
 
-![CI](https://github.com/jarridxjackson/stoit-invite/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/stoit-hq/stoit-invite/actions/workflows/ci.yml/badge.svg)
 
 <!-- Add a screenshot or a short GIF here: it's the first thing people look at. -->
 
@@ -35,7 +35,7 @@ About **5 hours** a month. About 10 minutes of back-and-forth saved per plan, ov
 
 ## Use it with STOIT
 
-This is a [STOIT tool](https://github.com/jarridxjackson/stoit-sdk). Use it on its own, or let STOIT open it for the right task. When a task on your STOIT Track matches (see `helpsWith` in [`stoit.json`](stoit.json)), STOIT suggests it and opens it with the task, its steps and the calendar event it leads up to. When you're done, the result goes back to STOIT and the task is completed.
+This is a [STOIT tool](https://github.com/stoit-hq/stoit-sdk). Use it on its own, or let STOIT open it for the right task. When a task on your STOIT Track matches (see `helpsWith` in [`stoit.json`](stoit.json)), STOIT suggests it and opens it with the task, its steps and the calendar event it leads up to. When you're done, the result goes back to STOIT and the task is completed.
 
 ## Privacy
 
